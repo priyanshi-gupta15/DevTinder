@@ -1,0 +1,25 @@
+import { createSlice } from "@reduxjs/toolkit";
+
+const initialState = {
+  isLoggedIn: false,
+  userInfo: null, // you can store name, email, etc. when logged in
+};
+
+const userSlice = createSlice({
+  name: "user",
+  initialState,
+  reducers: {
+    login: (state, action) => {
+      // action.payload can be user data (e.g. { name, email })
+      state.isLoggedIn = true;
+      state.userInfo = action.payload;
+    },
+    logout: (state) => {
+      state.isLoggedIn = false;
+      state.userInfo = null;
+    },
+  },
+});
+
+export const { login, logout } = userSlice.actions;
+export default userSlice.reducer;
